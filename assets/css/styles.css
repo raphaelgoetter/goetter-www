@@ -216,6 +216,11 @@ body {
   grid-area: footer;
 }
 
+/* Bouton retour en haut : dans le flux après le footer (petits écrans) */
+.scroll-to-top {
+  grid-row: -1;
+}
+
 .book-group,
 .conf-group,
 .logo-group {

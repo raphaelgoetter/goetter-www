@@ -128,14 +128,24 @@
 
   @media (--lg) {
     display: block;
-    display: grid;
     position: fixed;
     right: var(--spacing-24);
-    gap: var(--spacing-12);
 
     @media (--xl) {
       right: var(--spacing-36);
     }
+  }
+}
+
+/* Liste des liens (layout Bretzel stack) */
+.nav-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  row-gap: var(--spacing-12);
+
+  & > li {
+    margin-bottom: 0;
   }
 }
 
@@ -172,6 +182,7 @@
 }
 
 .nav-link {
+  display: block;
   padding: var(--spacing-4) var(--spacing-12);
   animation-name: reveal, exit;
   animation-duration: auto;
@@ -184,27 +195,28 @@
     exit 0% exit 100%;
   animation-fill-mode: both;
 
-  &:nth-of-type(1) {
+  /* Chaque lien est désormais dans son propre <li> : on cible le rang du <li> */
+  li:nth-of-type(1) > & {
     animation-timeline: --section-1;
   }
 
-  &:nth-of-type(2) {
+  li:nth-of-type(2) > & {
     animation-timeline: --section-2;
   }
 
-  &:nth-of-type(3) {
+  li:nth-of-type(3) > & {
     animation-timeline: --section-3;
   }
 
-  &:nth-of-type(4) {
+  li:nth-of-type(4) > & {
     animation-timeline: --section-4;
   }
 
-  &:nth-of-type(5) {
+  li:nth-of-type(5) > & {
     animation-timeline: --section-5;
   }
 
-  &:nth-of-type(6) {
+  li:nth-of-type(6) > & {
     animation-timeline: --section-6;
   }
 }
@@ -446,9 +458,7 @@ html:has(.scroll-to-top) {
   --to-top-color: var(--color-white);
 
   display: inline-grid;
-  position: fixed;
-  right: var(--to-top-right);
-  bottom: var(--to-top-bottom);
+  justify-self: end;
   padding: 0.5rem;
   transition: 0.25s 0.25s;
   transition-property: translate;
@@ -469,14 +479,31 @@ html:has(.scroll-to-top) {
     background: oklch(from var(--to-top-bg) calc(l * 0.8) c h);
   }
 
+  /* Focus visible : contour sombre/clair selon le thème, contrasté sur le fond de page */
+  &:focus-visible {
+    outline: dashed var(--spacing-2) var(--on-surface);
+    outline-offset: var(--spacing-4);
+  }
+
   & svg {
     width: var(--to-top-size);
     height: var(--to-top-size);
+  }
+
+  /* Position fixe uniquement sur grand écran, dans la colonne de navigation :
+     sur petit écran, le bouton recouvrait le texte (RGAA 10.11), il reste
+     donc dans le flux en fin de page */
+  @media (--lg) {
+    position: fixed;
+    right: var(--to-top-right);
+    bottom: var(--to-top-bottom);
   }
 }
 
 @container not scroll-state(scrollable: top) {
   .scroll-to-top {
-    translate: 0 150%;
+    @media (--lg) {
+      translate: 0 150%;
+    }
   }
 }
