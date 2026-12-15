@@ -46,12 +46,14 @@
 .theme-switcher {
   --theme-switcher-radius: 40px;
   --theme-switcher-padding: 2px;
-  --theme-switcher-outline-color: transparent;
+
+  /* Contrastes ≥ 3:1 (RGAA 3.3) : contour du rail / fond, curseur / rail */
+  --theme-switcher-outline-color: light-dark(#666666, transparent);
   --theme-switcher-outline-size: 1px;
-  --theme-switcher-background: light-dark(#cccccc, #777777);
+  --theme-switcher-background: light-dark(#cccccc, #8c8c8c);
   --theme-switcher-icon-size: 14px;
   --theme-switcher-icon-color: #ffffff;
-  --theme-switcher-icon-background: light-dark(#777777, #333333);
+  --theme-switcher-icon-background: light-dark(#666666, #333333);
   --theme-switcher-transition: 0.25s;
 
   display: inline-flex;
@@ -392,7 +394,10 @@
   margin-top: var(--spacing-24);
 }
 
+/* inline-block : sinon le lien inline autour d'un SVG en display:block
+   n'a pas de boîte visible et son contour de focus n'est pas dessiné */
 .codepen-box-link {
+  display: inline-block;
   margin-inline: 0;
   padding-inline: 0;
 }
