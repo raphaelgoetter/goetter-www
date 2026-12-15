@@ -86,6 +86,7 @@
   --color-green-40: oklch(71% 0.11 144);
   --color-green-50: oklch(61% 0.11 144);
   --color-green-60: oklch(51% 0.11 144);
+  --color-green-65: oklch(48% 0.11 144);
   --color-green-70: oklch(41% 0.11 144);
   --color-green-80: oklch(31% 0.11 144);
   --color-green-90: oklch(21% 0.11 144);
@@ -133,8 +134,10 @@
   );
   --layer: light-dark(var(--color-pink-20), var(--color-pink-70));
   --on-surface: light-dark(var(--color-gray-90), var(--color-gray-10));
-  --color-link: light-dark(var(--color-green-60), var(--color-orange-30));
-  --color-link-hover: light-dark(var(--color-green-60), var(--color-orange-30));
+
+  /* green-65 : ≥ 4,5:1 sur le fond assombri des sections (RGAA 3.2) */
+  --color-link: light-dark(var(--color-green-65), var(--color-orange-30));
+  --color-link-hover: light-dark(var(--color-green-65), var(--color-orange-30));
   --color-link-invert: light-dark(var(--color-gray-90), var(--color-gray-10));
   --color-title: light-dark(var(--color-orange-60), var(--color-orange-30));
   --color-subtitle: light-dark(var(--color-gray-70), var(--color-gray-40));
