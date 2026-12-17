@@ -255,21 +255,15 @@
     display: inline-block;
     transition: background 1s;
     background-clip: text;
+
+    /* Contraste ≥ 3:1 sur le fond dans les deux thèmes (RGAA 3.2, grand texte) */
     background-image: linear-gradient(
       to right,
-      var(--color-orange-50),
-      var(--color-hotpink)
+      light-dark(var(--color-orange-60), var(--color-orange-30)),
+      light-dark(var(--color-pink-60), var(--color-hotpink))
     );
     text-decoration: none;
     -webkit-text-fill-color: transparent;
-
-    [data-theme="dark"] & {
-      background-image: linear-gradient(
-        to right,
-        var(--color-orange-30),
-        var(--color-hotpink)
-      );
-    }
 
     &:hover,
     &:focus {

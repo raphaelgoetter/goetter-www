@@ -140,7 +140,7 @@
   --color-link-hover: light-dark(var(--color-green-65), var(--color-orange-30));
   --color-link-invert: light-dark(var(--color-gray-90), var(--color-gray-10));
   --color-title: light-dark(var(--color-orange-60), var(--color-orange-30));
-  --color-subtitle: light-dark(var(--color-gray-70), var(--color-gray-40));
+  --color-subtitle: light-dark(var(--color-gray-70), var(--color-gray-30));
   --selection: light-dark(var(--color-orange-30), var(--color-orange-60));
 }
 

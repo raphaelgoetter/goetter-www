@@ -266,6 +266,12 @@ body {
     animation: scrollfade linear forwards;
     animation-timeline: scroll(self x);
   }
+
+  /* Masque retiré au focus clavier pour garder le contour visible (RGAA 10.7) */
+  &:focus-visible,
+  &:has(:focus-visible) {
+    mask: none;
+  }
 }
 
 /* Animation du masque */
